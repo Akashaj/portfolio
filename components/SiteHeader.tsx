@@ -4,7 +4,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { DownloadIcon } from "./icons";
 
 const NAV = [
-  { href: "/#work", label: "Work" },
+  { href: "/work", label: "Work" },
   { href: "/#apps", label: "Apps" },
   { href: "/#experience", label: "Experience" },
   { href: "/#skills", label: "Skills" },

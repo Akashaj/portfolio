@@ -9,6 +9,8 @@ export type ShippedApp = {
   stack: string[];
   platforms: string;
   links: AppLinks;
+  /** Slug of the case study under /work that covers this app. */
+  caseStudy: string;
 };
 
 const play = (id: string) => `https://play.google.com/store/apps/details?id=${id}`;
@@ -16,6 +18,7 @@ const play = (id: string) => `https://play.google.com/store/apps/details?id=${id
 export const apps: ShippedApp[] = [
   {
     name: "JoyRide",
+    caseStudy: "joyride",
     org: "Ride-hailing super app · Philippines",
     role: "Built from scratch",
     highlight: "10M+ downloads",
@@ -30,6 +33,7 @@ export const apps: ShippedApp[] = [
   },
   {
     name: "JoyRide Driver",
+    caseStudy: "joyride",
     org: "Ride-hailing · Philippines",
     role: "Built from scratch",
     blurb: "Driver app built alongside the rider app, with real-time ride updates over Firebase.",
@@ -39,6 +43,7 @@ export const apps: ShippedApp[] = [
   },
   {
     name: "Manar Abu Dhabi",
+    caseStudy: "manar-abu-dhabi",
     org: "Department of Culture and Tourism, Abu Dhabi",
     role: "Created the app · largest code author",
     blurb: "Formerly Public Art Abu Dhabi. Interactive art map with POI filters, artwork views, event listings and in-app turn-by-turn route guidance.",
@@ -51,6 +56,7 @@ export const apps: ShippedApp[] = [
   },
   {
     name: "ClockInMaster",
+    caseStudy: "clockinmaster",
     org: "Workforce-management SaaS · Pivotium Ltd, UK",
     role: "Co-founder & engineer",
     blurb: "Time and attendance, rota, wage reports and payroll export for restaurants on Android/iOS tablets and web.",
@@ -64,10 +70,11 @@ export const apps: ShippedApp[] = [
   },
   {
     name: "YDA Drive",
+    caseStudy: "yas-driving-academy",
     org: "Yas Driving Academy, Abu Dhabi",
-    role: "Co-built · owned releases",
-    blurb: "Trainee app for the academy. I also created the tablet exam app (multilingual, server-scored exams) and co-built the trainer app.",
-    stack: ["React Native", "TypeScript", "Redux-Saga"],
+    role: "Trainee app · co-built · owned releases",
+    blurb: "Learners register, buy packages, book theory and practical lessons 24/7, and track attendance, progress and instructor feedback, in English, Arabic, Urdu or Malayalam.",
+    stack: ["React Native", "TypeScript", "Redux Toolkit", "Redux-Saga"],
     platforms: "Android · iOS",
     links: {
       play: play("ae.yda.trainee"),
@@ -76,7 +83,28 @@ export const apps: ShippedApp[] = [
     },
   },
   {
+    name: "YDA Exam",
+    caseStudy: "yas-driving-academy",
+    org: "Yas Driving Academy · tablet exam app",
+    role: "Created the app · re-architected state",
+    blurb: "Multilingual, server-scored theory exams on the academy's tablets. I moved its state layer from Zustand to Redux Toolkit + Redux-Saga.",
+    stack: ["React Native", "TypeScript", "Redux Toolkit", "Redux-Saga"],
+    platforms: "Tablets · used on-site, not on public stores",
+    links: { web: "https://yda.ae/" },
+  },
+  {
+    name: "YDA Trainer",
+    caseStudy: "yas-driving-academy",
+    org: "Yas Driving Academy · trainer app",
+    role: "Co-built · owned releases",
+    blurb: "The instructor-side app of the YDA suite, built on the same React Native, TypeScript and Redux foundations as YDA Drive.",
+    stack: ["React Native", "TypeScript", "Redux Toolkit", "Redux-Saga"],
+    platforms: "For academy trainers",
+    links: { web: "https://yda.ae/" },
+  },
+  {
     name: "Foodhub",
+    caseStudy: "foodhub-app",
     org: "Online food ordering · UK",
     role: "Rewrote the menu experience",
     highlight: "1M+ installs",
@@ -91,6 +119,7 @@ export const apps: ShippedApp[] = [
   },
   {
     name: "My Business Hub",
+    caseStudy: "my-business-hub",
     org: "Foodhub merchant app",
     role: "Native → React Native rebuild",
     blurb: "Rebuilt alongside the Fusion tablet POS as one React Native codebase: order, basket and menu modules, pre-orders and printer integration.",
@@ -103,6 +132,7 @@ export const apps: ShippedApp[] = [
   },
   {
     name: "Foodhub POS",
+    caseStudy: "foodhub-pos",
     org: "Restaurant point of sale",
     role: "Core POS domain & sync engine",
     blurb: "Table ordering, offline ordering, basket, payments and multi-terminal sync. Distributed to merchants, not on public stores.",
@@ -112,6 +142,7 @@ export const apps: ShippedApp[] = [
   },
   {
     name: "Digital Board",
+    caseStudy: "digital-board",
     org: "Order-display app for TVs",
     role: "Main developer & release owner",
     blurb: "Android TV / Fire TV order-display app for restaurants; owned the v5.0 and v6.0 releases.",
@@ -121,6 +152,7 @@ export const apps: ShippedApp[] = [
   },
   {
     name: "Drive2Success",
+    caseStudy: "drive2success",
     org: "Foodhub delivery driver app",
     role: "Foodhub's first React Native app",
     blurb: "Single-handed rewrite of the native driver app with real-time background location via custom native modules and weekly OTA updates.",

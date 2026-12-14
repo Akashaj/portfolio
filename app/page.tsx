@@ -3,7 +3,7 @@ import { AccentGradientText, CardRings, HeroProfileCard, HeroRotatingText, Theme
 import { capabilities, leadership, metrics, profile, skills } from "@/content/profile";
 import { apps } from "@/content/apps";
 import { experience, education } from "@/content/experience";
-import { work } from "@/content/work";
+import { featuredWork, work } from "@/content/work";
 import { Container, SectionHeading, StoreLinks, Tag } from "@/components/ui";
 import { CountUp } from "@/components/CountUp";
 import {
@@ -203,10 +203,10 @@ function SelectedWork() {
         <SectionHeading
           eyebrow="Selected work"
           title="Case studies"
-          lead="The problem, the architecture and the outcome. Proprietary work is described at the system level, without internal code."
+          lead="The problem, the architecture and the outcome. Open any card for the full case study; proprietary work is described at the system level, without internal code."
         />
         <div className="grid gap-5 md:grid-cols-2">
-          {work.map((w, i) => (
+          {featuredWork.map((w, i) => (
             <Link
               key={w.slug}
               href={`/work/${w.slug}`}
@@ -236,8 +236,20 @@ function SelectedWork() {
                   </div>
                 ))}
               </dl>
+              <span className="mt-6 inline-flex items-center gap-1.5 self-start rounded-lg bg-accent-soft px-3 py-2 text-sm font-medium text-accent-soft-fg transition-colors group-hover:bg-accent group-hover:text-accent-fg">
+                Read case study <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
             </Link>
           ))}
+        </div>
+        <div className="mt-8 flex justify-center" data-reveal>
+          <Link
+            href="/work"
+            className="group inline-flex h-11 items-center gap-2 rounded-lg border border-line-strong bg-surface px-5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+          >
+            All {work.length} case studies
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
       </Container>
     </section>
@@ -251,7 +263,7 @@ function Apps() {
         <SectionHeading
           eyebrow="Shipped apps"
           title="Apps in production"
-          lead="Apps I've built, rebuilt or owned. Each card says what my role was."
+          lead="Apps I've built, rebuilt or owned. Each card says what my role was; open any card for the full story and the technology behind it."
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {apps.map((a, i) => (
@@ -259,14 +271,18 @@ function Apps() {
               key={a.name}
               data-reveal
               style={{ "--d": `${(i % 3) * 90}ms` } as React.CSSProperties}
-              className="spotlight group flex flex-col rounded-2xl border border-line bg-surface p-5 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg"
+              className="spotlight group relative flex cursor-pointer flex-col rounded-2xl border border-line bg-surface p-5 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg"
             >
               <div className="flex items-start gap-3">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft font-semibold text-accent-soft-fg transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                   {a.name.charAt(0)}
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-semibold leading-tight">{a.name}</h3>
+                  <h3 className="font-semibold leading-tight">
+                    <Link href={`/work/${a.caseStudy}`} className="after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:text-accent">
+                      {a.name}
+                    </Link>
+                  </h3>
                   <p className="mt-0.5 truncate text-xs text-subtle" title={a.org}>{a.org}</p>
                 </div>
                 {a.highlight && (
@@ -282,10 +298,19 @@ function Apps() {
                   <Tag key={s}>{s}</Tag>
                 ))}
               </div>
-              <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-4">
+              <div className="relative z-10 mt-4 border-t border-line pt-4">
                 <StoreLinks links={a.links} name={a.name} />
               </div>
-              <p className="mt-2 text-[11px] text-subtle">{a.platforms}</p>
+              <div className="relative z-10 mt-3 flex items-center justify-between gap-3">
+                <p className="text-[11px] text-subtle">{a.platforms}</p>
+                <Link
+                  href={`/work/${a.caseStudy}`}
+                  aria-label={`${a.name} case study`}
+                  className="group/d inline-flex shrink-0 items-center gap-1 rounded-lg bg-accent-soft px-2.5 py-1.5 text-xs font-medium text-accent-soft-fg transition-colors group-hover:bg-accent group-hover:text-accent-fg"
+                >
+                  Case study <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </article>
           ))}
         </div>

@@ -37,7 +37,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <header className="relative overflow-hidden border-b border-line">
         <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden />
         <Container className="relative py-14 sm:py-20">
-          <Link href="/#work" className="fade-up inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
+          <Link href="/work" className="fade-up inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
             <ArrowLeft className="size-4" /> All work
           </Link>
           <p className="fade-up delay-1 mt-8 font-mono text-xs uppercase tracking-[0.16em] text-accent">{w.kicker}</p>
